@@ -8,6 +8,8 @@ Die Extension verbindet daccord über den JavaConnector mit **Microsoft Entra ID
 
 Version 2.0 ist für **daccord 2.3** (Java 21, Tomcat 11). Für daccord 2.2 gibt es die Linie 1.0. Das Provisioning aus daccord heraus läuft über die Provisioning Extension **daccord-provisioning-entraid-extension 2.0**, die zusammen mit dieser Extension ausgeliefert wird.
 
+Der Quellcode steht als Code-Beispiel auf GitHub bereit: [https://github.com/G-H-Systems-GmbH/daccord-javaconnector-entraid-extension](https://github.com/G-H-Systems-GmbH/daccord-javaconnector-entraid-extension).
+
 ## Inhalt
 
 - [Funktionsumfang](#funktionsumfang)
@@ -255,7 +257,7 @@ Der Test läuft mit dem `-runnable.jar` gegen einen **Test-Tenant** – **nicht*
 ```bash
 mvn clean package
 mkdir -p ~/entratest && cp examples/*.xml ~/entratest/
-cp target/daccord-javaconnector-entraid-extension-2.0.0-runnable.jar ~/entratest/
+cp target/daccord-javaconnector-entraid-extension-2.0.1-runnable.jar ~/entratest/
 cd ~/entratest
 ```
 
@@ -264,7 +266,7 @@ In `gpconnect.xml` Tenant-ID, Tenant-Domain, Client-ID und das verschlüsselte S
 ### Aufruf
 
 ```bash
-java -Dlog4j2.level=DEBUG [-Ddecryptionhash=<hash>] -jar daccord-javaconnector-entraid-extension-2.0.0-runnable.jar \
+java -Dlog4j2.level=DEBUG [-Ddecryptionhash=<hash>] -jar daccord-javaconnector-entraid-extension-2.0.1-runnable.jar \
   <aktion> gpconnect.xml [<datei>.xml] [ausgabeverzeichnis]
 ```
 
